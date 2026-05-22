@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ThreadCraft — Design your own custom shirts and shop unique community-made designs. A Smart Community Marketplace for local businesses and creative entrepreneurs.">
+  <meta name="keywords" content="custom shirts, shirt design, online marketplace, community, local businesses">
+  <meta name="author" content="ThreadCraft">
+  <title>ThreadCraft — Design Your Own Shirt | Community Marketplace</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🧵</text></svg>">
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-gradient-animated"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="main-header">
+    <div class="header__inner">
+      <div class="header__logo" id="logo" onclick="navigateTo('home')">
+        <div class="header__logo-icon">🧵</div>
+        <span>Thread<span class="gradient-text">Craft</span></span>
+      </div>
+
+      <nav class="header__nav" id="main-nav">
+        <a class="header__nav-link active" data-page="home" onclick="navigateTo('home')">Home</a>
+        <a class="header__nav-link" data-page="shop" onclick="navigateTo('shop')">Shop</a>
+        <a class="header__nav-link" data-page="design" onclick="navigateTo('design')">Design Studio</a>
+        <a class="header__nav-link" data-page="about" onclick="navigateTo('about')">About</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="header__action-btn" id="search-toggle" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="header__action-btn" id="wishlist-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="header__action-btn" id="cart-toggle" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="header__cart-count" id="cart-count">0</span>
+        </button>
+        <button class="header__menu-toggle" id="menu-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a class="mobile-menu__link" onclick="navigateTo('home')">Home</a>
+    <a class="mobile-menu__link" onclick="navigateTo('shop')">Shop</a>
+    <a class="mobile-menu__link" onclick="navigateTo('design')">Design Studio</a>
+    <a class="mobile-menu__link" onclick="navigateTo('about')">About</a>
+  </div>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="search-overlay">
+    <button class="search-overlay__close" id="search-close" aria-label="Close search">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div class="search-overlay__input-wrap">
+      <input class="search-overlay__input" type="text" placeholder="Search designs..." id="search-input" autocomplete="off">
+    </div>
+    <div class="search-overlay__suggestions">
+      <span class="search-overlay__suggestion" onclick="navigateTo('shop')">Graphic Tees</span>
+      <span class="search-overlay__suggestion" onclick="navigateTo('shop')">Vintage</span>
+      <span class="search-overlay__suggestion" onclick="navigateTo('shop')">Nature</span>
+      <span class="search-overlay__suggestion" onclick="navigateTo('shop')">Anime</span>
+      <span class="search-overlay__suggestion" onclick="navigateTo('design')">Custom Design</span>
+    </div>
+  </div>
+
+  <!-- ========== HOME PAGE ========== -->
+  <main class="page active" id="page-home">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__inner">
+          <div class="hero__content">
+            <div class="hero__badge">
+              <span class="hero__badge-dot"></span>
+              New Collection 2026
+            </div>
+            <h1 class="hero__title">
+              Wear Your <span class="gradient-text">Creativity.</span>
+            </h1>
+            <p class="hero__subtitle">
+              Design custom shirts that express your identity. Browse community-crafted designs or create your own masterpiece with our powerful design studio.
+            </p>
+            <div class="hero__actions">
+              <button class="btn btn--primary btn--lg" onclick="navigateTo('shop')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Shop Now
+              </button>
+              <button class="btn btn--secondary btn--lg" onclick="navigateTo('design')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                Design Yours
+              </button>
+            </div>
+          </div>
+          <div class="hero__visual">
+            <div class="hero__image-wrapper">
+              <div class="hero__image-glow"></div>
+              <img src="images/shirt1.png" alt="Featured shirt design" id="hero-img">
+            </div>
+            <div class="hero__floating-card hero__floating-card--1">
+              <div class="hero__stat">
+                <div class="hero__stat-number gradient-text">2.4K+</div>
+                <div class="hero__stat-label">Designs<br>Created</div>
+              </div>
+            </div>
+            <div class="hero__floating-card hero__floating-card--2">
+              <div class="hero__stat">
+                <div class="hero__stat-number gradient-text">98%</div>
+                <div class="hero__stat-label">Happy<br>Customers</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Announcement Marquee -->
+    <div class="announcement-bar">
+      <div class="marquee">
+        <span class="marquee__item">Free Shipping Over ₱1,999</span>
+        <span class="marquee__item">Design Your Own Shirt</span>
+        <span class="marquee__item">Community Marketplace</span>
+        <span class="marquee__item">New Arrivals Every Week</span>
+        <span class="marquee__item">Support Local Creators</span>
+        <span class="marquee__item">Premium Quality Cotton</span>
+        <span class="marquee__item">Free Shipping Over ₱1,999</span>
+        <span class="marquee__item">Design Your Own Shirt</span>
+        <span class="marquee__item">Community Marketplace</span>
+        <span class="marquee__item">New Arrivals Every Week</span>
+        <span class="marquee__item">Support Local Creators</span>
+        <span class="marquee__item">Premium Quality Cotton</span>
+      </div>
+    </div>
+
+    <!-- Features Row -->
+    <section class="container">
+      <div class="features-row reveal">
+        <div class="feature-item">
+          <div class="feature-item__icon">🚀</div>
+          <div class="feature-item__title">Fast Delivery</div>
+          <div class="feature-item__desc">2-3 day delivery nationwide</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item__icon">🎨</div>
+          <div class="feature-item__title">Custom Designs</div>
+          <div class="feature-item__desc">Create your own unique shirt</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item__icon">💎</div>
+          <div class="feature-item__title">Premium Quality</div>
+          <div class="feature-item__desc">100% premium cotton fabric</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item__icon">🔒</div>
+          <div class="feature-item__title">Secure Payment</div>
+          <div class="feature-item__desc">Safe & encrypted checkout</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section categories">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__tag">Browse By Style</div>
+          <h2 class="section-header__title">Shop <span class="gradient-text">Categories</span></h2>
+          <p class="section-header__desc">Find the perfect shirt style that matches your personality</p>
+        </div>
+        <div class="categories__grid reveal">
+          <div class="category-card" onclick="navigateTo('shop')">
+            <div class="category-card__bg" style="background: linear-gradient(135deg, #1a1a2e, #7c3aed);">🎸</div>
+            <div class="category-card__overlay">
+              <div>
+                <div class="category-card__name">Graphic Tees</div>
+                <div class="category-card__count">48 Products</div>
+              </div>
+            </div>
+          </div>
+          <div class="category-card" onclick="navigateTo('shop')">
+            <div class="category-card__bg" style="background: linear-gradient(135deg, #1a1a2e, #ec4899);">🌸</div>
+            <div class="category-card__overlay">
+              <div>
+                <div class="category-card__name">Minimalist</div>
+                <div class="category-card__count">32 Products</div>
+              </div>
+            </div>
+          </div>
+          <div class="category-card" onclick="navigateTo('shop')">
+            <div class="category-card__bg" style="background: linear-gradient(135deg, #1a1a2e, #06b6d4);">🏔️</div>
+            <div class="category-card__overlay">
+              <div>
+                <div class="category-card__name">Nature</div>
+                <div class="category-card__count">24 Products</div>
+              </div>
+            </div>
+          </div>
+          <div class="category-card" onclick="navigateTo('shop')">
+            <div class="category-card__bg" style="background: linear-gradient(135deg, #1a1a2e, #f59e0b);">⚡</div>
+            <div class="category-card__overlay">
+              <div>
+                <div class="category-card__name">Streetwear</div>
+                <div class="category-card__count">36 Products</div>
+              </div>
+            </div>
+          </div>
+          <div class="category-card" onclick="navigateTo('shop')">
+            <div class="category-card__bg" style="background: linear-gradient(135deg, #1a1a2e, #10b981);">🎌</div>
+            <div class="category-card__overlay">
+              <div>
+                <div class="category-card__name">Anime</div>
+                <div class="category-card__count">28 Products</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="section" id="home-products">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__tag">Just Dropped</div>
+          <h2 class="section-header__title">New <span class="gradient-text">Arrivals</span></h2>
+          <p class="section-header__desc">Fresh designs from our community of creators</p>
+        </div>
+        <div class="products-grid reveal" id="home-products-grid">
+          <!-- Products inserted by JS -->
+        </div>
+        <div style="text-align: center; margin-top: var(--space-12);" class="reveal">
+          <button class="btn btn--secondary btn--lg" onclick="navigateTo('shop')">View All Products →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Banner -->
+    <section class="container reveal">
+      <div class="featured-banner">
+        <div class="featured-banner__bg"></div>
+        <div class="featured-banner__content">
+          <h2 class="featured-banner__title">Design Your <span class="gradient-text">Dream Shirt</span></h2>
+          <p class="featured-banner__desc">Use our powerful design studio to create custom shirts. Choose colors, add text, pick fonts — bring your vision to life.</p>
+          <button class="btn btn--primary btn--lg" onclick="navigateTo('design')">
+            Open Design Studio
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__tag">What People Say</div>
+          <h2 class="section-header__title">Customer <span class="gradient-text">Reviews</span></h2>
+        </div>
+        <div class="testimonials__grid reveal">
+          <div class="testimonial-card">
+            <div class="testimonial-card__stars">★ ★ ★ ★ ★</div>
+            <p class="testimonial-card__text">"The design studio is amazing! I created a shirt for our college org and everyone loved it. Quality is top-notch too!"</p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">MA</div>
+              <div>
+                <div class="testimonial-card__name">Maria A.</div>
+                <div class="testimonial-card__role">Student, UST</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-card__stars">★ ★ ★ ★ ★</div>
+            <p class="testimonial-card__text">"I sell my designs here and the seller dashboard makes it so easy to track orders. Best platform for local creators!"</p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">JR</div>
+              <div>
+                <div class="testimonial-card__name">Juan R.</div>
+                <div class="testimonial-card__role">Local Artist</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-card__stars">★ ★ ★ ★ ★</div>
+            <p class="testimonial-card__text">"Fast delivery and the prints are vibrant. I've ordered 5 shirts already. Definitely my go-to for unique tees!"</p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">KC</div>
+              <div>
+                <div class="testimonial-card__name">KC D.</div>
+                <div class="testimonial-card__role">Verified Buyer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section">
+      <div class="container">
+        <div class="newsletter reveal">
+          <h2 class="newsletter__title">Stay in the <span class="gradient-text">Loop</span></h2>
+          <p class="newsletter__desc">Get early access to new drops, exclusive discounts, and design inspiration.</p>
+          <form class="newsletter__form" onsubmit="event.preventDefault(); showToast('Subscribed successfully! 🎉');">
+            <input class="newsletter__input" type="email" placeholder="Enter your email" required id="newsletter-email">
+            <button class="btn btn--primary" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== SHOP PAGE ========== -->
+  <main class="page" id="page-shop">
+    <div class="shop-header">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__tag">Explore</div>
+          <h1 class="section-header__title">All <span class="gradient-text">Designs</span></h1>
+          <p class="section-header__desc">Browse our full collection of community-crafted shirts</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="shop-filters">
+        <div class="shop-filters__tags" id="filter-tags">
+          <button class="filter-tag active" data-filter="all">All</button>
+          <button class="filter-tag" data-filter="graphic">Graphic</button>
+          <button class="filter-tag" data-filter="minimalist">Minimalist</button>
+          <button class="filter-tag" data-filter="nature">Nature</button>
+          <button class="filter-tag" data-filter="anime">Anime</button>
+          <button class="filter-tag" data-filter="streetwear">Streetwear</button>
+          <button class="filter-tag" data-filter="vintage">Vintage</button>
+        </div>
+        <div class="shop-filters__sort">
+          <select id="sort-select">
+            <option value="featured">Featured</option>
+            <option value="newest">Newest</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="popular">Most Popular</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="shop-products-grid">
+        <!-- Products inserted by JS -->
+      </div>
+    </div>
+
+    <div style="height: 80px;"></div>
+  </main>
+
+  <!-- ========== DESIGN STUDIO PAGE ========== -->
+  <main class="page" id="page-design">
+    <section class="section--lg design-studio" style="padding-top: calc(var(--header-height) + var(--space-12));">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: var(--space-12);">
+          <div class="section-header__tag">Create</div>
+          <h1 class="section-header__title">Design <span class="gradient-text">Studio</span></h1>
+          <p class="section-header__desc">Customize your shirt — choose color, add text, pick a font, and make it yours.</p>
+        </div>
+
+        <div class="design-studio__inner">
+          <!-- Preview -->
+          <div class="design-studio__preview">
+            <div class="design-studio__tshirt-container" id="tshirt-preview">
+              <svg class="design-studio__tshirt-svg" id="tshirt-svg" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
+                <!-- T-Shirt Shape -->
+                <path d="M90,30 L60,30 L10,80 L50,120 L70,100 L70,310 L230,310 L230,100 L250,120 L290,80 L240,30 L210,30 
+                         C210,30 200,70 150,70 C100,70 90,30 90,30 Z" 
+                      fill="#1a1a2e" stroke="rgba(255,255,255,0.1)" stroke-width="1" id="tshirt-path"/>
+                <!-- Collar -->
+                <path d="M90,30 C90,30 100,70 150,70 C200,70 210,30 210,30" 
+                      fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+              </svg>
+              <div class="design-studio__text-overlay" id="tshirt-text"></div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="design-studio__controls">
+            <!-- Shirt Color -->
+            <div class="design-studio__control-group">
+              <label class="design-studio__label">Shirt Color</label>
+              <div class="design-studio__color-options" id="color-options">
+                <button class="design-studio__color-btn active" data-color="#1a1a2e" style="background: #1a1a2e; border: 3px solid #fff;" title="Midnight"></button>
+                <button class="design-studio__color-btn" data-color="#0f172a" style="background: #0f172a;" title="Navy"></button>
+                <button class="design-studio__color-btn" data-color="#1e293b" style="background: #1e293b;" title="Slate"></button>
+                <button class="design-studio__color-btn" data-color="#ffffff" style="background: #ffffff;" title="White"></button>
+                <button class="design-studio__color-btn" data-color="#fef3c7" style="background: #fef3c7;" title="Cream"></button>
+                <button class="design-studio__color-btn" data-color="#fee2e2" style="background: #fee2e2;" title="Rose"></button>
+                <button class="design-studio__color-btn" data-color="#dbeafe" style="background: #dbeafe;" title="Sky"></button>
+                <button class="design-studio__color-btn" data-color="#d1fae5" style="background: #d1fae5;" title="Mint"></button>
+                <button class="design-studio__color-btn" data-color="#7c3aed" style="background: #7c3aed;" title="Purple"></button>
+                <button class="design-studio__color-btn" data-color="#dc2626" style="background: #dc2626;" title="Red"></button>
+                <button class="design-studio__color-btn" data-color="#ea580c" style="background: #ea580c;" title="Orange"></button>
+                <button class="design-studio__color-btn" data-color="#16a34a" style="background: #16a34a;" title="Green"></button>
+              </div>
+            </div>
+
+            <!-- Text Input -->
+            <div class="design-studio__control-group">
+              <label class="design-studio__label">Your Text</label>
+              <input class="design-studio__text-input" type="text" placeholder="Type your design text..." id="design-text-input" maxlength="30">
+            </div>
+
+            <!-- Font Selection -->
+            <div class="design-studio__control-group">
+              <label class="design-studio__label">Font Style</label>
+              <div class="design-studio__font-options" id="font-options">
+                <button class="design-studio__font-btn active" data-font="'Space Grotesk', sans-serif" style="font-family: 'Space Grotesk';">Bold</button>
+                <button class="design-studio__font-btn" data-font="'Inter', sans-serif" style="font-family: 'Inter';">Clean</button>
+                <button class="design-studio__font-btn" data-font="'Courier New', monospace" style="font-family: 'Courier New';">Mono</button>
+                <button class="design-studio__font-btn" data-font="'Georgia', serif" style="font-family: 'Georgia';">Serif</button>
+                <button class="design-studio__font-btn" data-font="cursive" style="font-family: cursive;">Script</button>
+              </div>
+            </div>
+
+            <!-- Text Size -->
+            <div class="design-studio__control-group">
+              <label class="design-studio__label">Text Size</label>
+              <input class="design-studio__size-slider" type="range" min="12" max="42" value="24" id="text-size-slider">
+            </div>
+
+            <!-- Text Color -->
+            <div class="design-studio__control-group">
+              <label class="design-studio__label">Text Color</label>
+              <div class="design-studio__color-options" id="text-color-options">
+                <button class="design-studio__color-btn active" data-textcolor="#ffffff" style="background: #ffffff; border: 3px solid #7c3aed;" title="White"></button>
+                <button class="design-studio__color-btn" data-textcolor="#000000" style="background: #000000;" title="Black"></button>
+                <button class="design-studio__color-btn" data-textcolor="#7c3aed" style="background: #7c3aed;" title="Purple"></button>
+                <button class="design-studio__color-btn" data-textcolor="#ec4899" style="background: #ec4899;" title="Pink"></button>
+                <button class="design-studio__color-btn" data-textcolor="#06b6d4" style="background: #06b6d4;" title="Cyan"></button>
+                <button class="design-studio__color-btn" data-textcolor="#f59e0b" style="background: #f59e0b;" title="Amber"></button>
+                <button class="design-studio__color-btn" data-textcolor="#ef4444" style="background: #ef4444;" title="Red"></button>
+                <button class="design-studio__color-btn" data-textcolor="#10b981" style="background: #10b981;" title="Green"></button>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div style="display: flex; gap: var(--space-3); margin-top: var(--space-4);">
+              <button class="btn btn--primary btn--lg" style="flex:1;" onclick="addDesignToCart()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Add to Cart — ₱799
+              </button>
+              <button class="btn btn--secondary btn--lg" onclick="resetDesign()">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== ABOUT PAGE ========== -->
+  <main class="page" id="page-about">
+    <section class="section" style="padding-top: calc(var(--header-height) + var(--space-12));">
+      <div class="container container--narrow">
+        <div class="section-header" style="margin-bottom: var(--space-12);">
+          <div class="section-header__tag">Our Story</div>
+          <h1 class="section-header__title">About <span class="gradient-text">ThreadCraft</span></h1>
+        </div>
+
+        <div style="max-width: 700px; margin: 0 auto;">
+          <div style="background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-2xl); padding: var(--space-10); margin-bottom: var(--space-8);">
+            <h2 style="font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-4);">Our Mission</h2>
+            <p style="color: var(--color-text-secondary); line-height: 1.8; margin-bottom: var(--space-4);">
+              ThreadCraft is a Smart Community Marketplace connecting local designers and small businesses with consumers who value unique, custom-designed apparel. We empower Filipino creativity by providing a platform where anyone can design, sell, and buy one-of-a-kind shirts.
+            </p>
+            <p style="color: var(--color-text-secondary); line-height: 1.8;">
+              Our mission is to bridge technology and entrepreneurship — enabling local talents to turn their creative visions into wearable art while building a sustainable digital business.
+            </p>
+          </div>
+
+          <div style="background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-2xl); padding: var(--space-10); margin-bottom: var(--space-8);">
+            <h2 style="font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-4);">Our Vision</h2>
+            <p style="color: var(--color-text-secondary); line-height: 1.8;">
+              To become the leading community-driven fashion platform in the Philippines, where every creative individual has the tools to design, market, and sell their own custom apparel — fostering a culture of innovation, self-expression, and local entrepreneurship.
+            </p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-8);">
+            <div style="background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-8); text-align: center;">
+              <div style="font-size: 36px; margin-bottom: var(--space-3);">🎨</div>
+              <div style="font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 800;" class="gradient-text">500+</div>
+              <div style="color: var(--color-text-muted); font-size: var(--text-sm);">Active Designers</div>
+            </div>
+            <div style="background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-8); text-align: center;">
+              <div style="font-size: 36px; margin-bottom: var(--space-3);">👕</div>
+              <div style="font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 800;" class="gradient-text">2,400+</div>
+              <div style="color: var(--color-text-muted); font-size: var(--text-sm);">Designs Created</div>
+            </div>
+            <div style="background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-8); text-align: center;">
+              <div style="font-size: 36px; margin-bottom: var(--space-3);">📦</div>
+              <div style="font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 800;" class="gradient-text">10K+</div>
+              <div style="color: var(--color-text-muted); font-size: var(--text-sm);">Shirts Delivered</div>
+            </div>
+            <div style="background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-8); text-align: center;">
+              <div style="font-size: 36px; margin-bottom: var(--space-3);">⭐</div>
+              <div style="font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 800;" class="gradient-text">4.9/5</div>
+              <div style="color: var(--color-text-muted); font-size: var(--text-sm);">Average Rating</div>
+            </div>
+          </div>
+
+          <div style="background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-2xl); padding: var(--space-10);">
+            <h2 style="font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-6);">Why ThreadCraft?</h2>
+            <div style="display: flex; flex-direction: column; gap: var(--space-5);">
+              <div style="display: flex; gap: var(--space-4); align-items: start;">
+                <div style="width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--gradient-cta); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px;">✓</div>
+                <div>
+                  <div style="font-weight: 600; margin-bottom: var(--space-1);">Support Local Creators</div>
+                  <div style="color: var(--color-text-muted); font-size: var(--text-sm);">Every purchase directly supports Filipino designers and small businesses.</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: var(--space-4); align-items: start;">
+                <div style="width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--gradient-cta); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px;">✓</div>
+                <div>
+                  <div style="font-weight: 600; margin-bottom: var(--space-1);">Easy-to-Use Design Tool</div>
+                  <div style="color: var(--color-text-muted); font-size: var(--text-sm);">No design experience needed. Our studio makes it simple to create stunning shirts.</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: var(--space-4); align-items: start;">
+                <div style="width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--gradient-cta); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px;">✓</div>
+                <div>
+                  <div style="font-weight: 600; margin-bottom: var(--space-1);">Premium Print Quality</div>
+                  <div style="color: var(--color-text-muted); font-size: var(--text-sm);">We use DTG printing technology for vibrant, long-lasting prints.</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: var(--space-4); align-items: start;">
+                <div style="width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--gradient-cta); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px;">✓</div>
+                <div>
+                  <div style="font-weight: 600; margin-bottom: var(--space-1);">Community Marketplace</div>
+                  <div style="color: var(--color-text-muted); font-size: var(--text-sm);">Browse thousands of unique designs or sell your own creations.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== CART DRAWER ========== -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your Cart (<span id="cart-item-count">0</span>)</h2>
+      <button class="cart-drawer__close" id="cart-close" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="cart-drawer__items" id="cart-items">
+      <div class="cart-empty" id="cart-empty">
+        <div class="cart-empty__icon">🛒</div>
+        <p>Your cart is empty</p>
+        <button class="btn btn--secondary btn--sm" onclick="closeCart(); navigateTo('shop');">Browse Products</button>
+      </div>
+    </div>
+    <div class="cart-drawer__footer" id="cart-footer" style="display: none;">
+      <div class="cart-drawer__subtotal">
+        <span class="cart-drawer__subtotal-label">Subtotal</span>
+        <span class="cart-drawer__subtotal-amount" id="cart-subtotal">₱0</span>
+      </div>
+      <button class="btn btn--primary btn--lg cart-drawer__checkout" onclick="showToast('Proceeding to checkout! 🎉')">
+        Checkout
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+      <p style="text-align: center; font-size: var(--text-xs); color: var(--color-text-muted);">Free shipping on orders over ₱1,999</p>
+    </div>
+  </div>
+
+  <!-- ========== PRODUCT MODAL ========== -->
+  <div class="product-modal-overlay" id="product-modal-overlay">
+    <div class="product-modal" id="product-modal">
+      <div class="product-modal__image">
+        <img src="" alt="" id="modal-product-image">
+      </div>
+      <div class="product-modal__details">
+        <button class="product-modal__close" onclick="closeProductModal()" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <span class="product-modal__category" id="modal-product-category"></span>
+        <h2 class="product-modal__name" id="modal-product-name"></h2>
+        <div class="product-modal__price-wrap">
+          <span class="product-modal__price" id="modal-product-price"></span>
+          <span class="product-modal__price-old" id="modal-product-old-price"></span>
+        </div>
+        <p class="product-modal__desc" id="modal-product-desc"></p>
+
+        <div>
+          <div class="product-modal__option-title">Size</div>
+          <div class="product-modal__sizes" id="modal-sizes">
+            <button class="product-modal__size-btn" data-size="XS">XS</button>
+            <button class="product-modal__size-btn" data-size="S">S</button>
+            <button class="product-modal__size-btn active" data-size="M">M</button>
+            <button class="product-modal__size-btn" data-size="L">L</button>
+            <button class="product-modal__size-btn" data-size="XL">XL</button>
+            <button class="product-modal__size-btn" data-size="2XL">2XL</button>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--lg product-modal__add-to-cart" id="modal-add-to-cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <div class="toast__icon">✓</div>
+    <span id="toast-message">Added to cart!</span>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="main-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <div class="footer__logo-icon">🧵</div>
+            <span>Thread<span class="gradient-text">Craft</span></span>
+          </div>
+          <p class="footer__desc">
+            A Smart Community Marketplace connecting local creators with consumers. Design, sell, and wear unique custom shirts.
+          </p>
+          <div class="footer__social">
+            <a class="footer__social-link" href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a class="footer__social-link" href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="footer__social-link" href="#" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+            </a>
+            <a class="footer__social-link" href="#" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1 0-5.78 2.92 2.92 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3 15.57 6.33 6.33 0 0 0 9.37 22a6.33 6.33 0 0 0 6.33-6.33V9.17a8.16 8.16 0 0 0 3.89.96V6.69z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer__column-title">Shop</h3>
+          <ul class="footer__links">
+            <li><a class="footer__link" href="#" onclick="navigateTo('shop')">All Products</a></li>
+            <li><a class="footer__link" href="#" onclick="navigateTo('shop')">New Arrivals</a></li>
+            <li><a class="footer__link" href="#" onclick="navigateTo('shop')">Best Sellers</a></li>
+            <li><a class="footer__link" href="#" onclick="navigateTo('design')">Design Your Own</a></li>
+            <li><a class="footer__link" href="#">Gift Cards</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__column-title">Help</h3>
+          <ul class="footer__links">
+            <li><a class="footer__link" href="#">FAQ</a></li>
+            <li><a class="footer__link" href="#">Shipping Info</a></li>
+            <li><a class="footer__link" href="#">Returns & Exchange</a></li>
+            <li><a class="footer__link" href="#">Size Guide</a></li>
+            <li><a class="footer__link" href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__column-title">Company</h3>
+          <ul class="footer__links">
+            <li><a class="footer__link" href="#" onclick="navigateTo('about')">About Us</a></li>
+            <li><a class="footer__link" href="#">Sell With Us</a></li>
+            <li><a class="footer__link" href="#">Privacy Policy</a></li>
+            <li><a class="footer__link" href="#">Terms of Service</a></li>
+            <li><a class="footer__link" href="#">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 ThreadCraft. All rights reserved. A Technopreneurship Project.</p>
+        <div class="footer__payment-icons">
+          <div class="footer__payment-icon">VISA</div>
+          <div class="footer__payment-icon">MC</div>
+          <div class="footer__payment-icon">GCASH</div>
+          <div class="footer__payment-icon">COD</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
